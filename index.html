@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101326">
+<title>দোয়া</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101326;color:#f5f6ff;font-family:system-ui,'Noto Sans Bengali',sans-serif}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#252c58,#171a36);border-bottom:1px solid #34395f}
+.brand{font-size:25px;font-weight:800;letter-spacing:.2px}.sub{color:#b9c2e8;font-size:13px;margin-top:4px}
+main{max-width:760px;margin:auto;padding:18px 14px 110px}.welcome{background:#1a2040;border:1px solid #343c6b;border-radius:18px;padding:18px;margin:8px 0 18px}
+h2{font-size:19px;margin:0 0 8px}.welcome p{color:#c6cbea;line-height:1.6;margin:0}
+#chat{display:flex;flex-direction:column;gap:12px}.msg{padding:12px 14px;border-radius:16px;max-width:88%;line-height:1.55;white-space:pre-wrap}.bot{background:#202849;border:1px solid #34416d;align-self:flex-start}.user{background:#5948bd;align-self:flex-end}
+small{display:block;color:#aeb8df;margin-bottom:4px;font-size:11px}
+.composer{position:fixed;bottom:0;left:0;right:0;background:#141831;padding:12px max(12px,calc((100% - 730px)/2));border-top:1px solid #30375b;display:flex;gap:8px}
+input{flex:1;min-width:0;background:#202849;color:white;border:1px solid #3c4775;border-radius:13px;padding:13px;font-size:15px;outline:none}
+button{border:0;border-radius:13px;background:#7865ef;color:white;font-weight:700;padding:0 17px;font-size:15px}
+.note{font-size:12px;color:#9eabd4;text-align:center;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ দোয়া (Doya)</div><div class="sub">তোমার ব্যক্তিগত AI সহকারী</div></header>
+<main>
+<section class="welcome"><h2>হ্যালো সুহেল! 👋</h2><p>আমি দোয়া। তোমার সঙ্গে বাংলায় কথা বলতে প্রস্তুত। নিচে মেসেজ লিখে শুরু করো।</p></section>
+<div id="chat">
+<div class="msg bot"><small>দোয়া</small>হ্যালো সুহেল! 😊 আজ কীভাবে সাহায্য করতে পারি?</div>
+</div>
+<div class="note">প্রাথমিক সংস্করণ · AI-এর অনলাইন উত্তর চালু করতে পরে নিরাপদ API সংযোগ যোগ করতে হবে। এই সংস্করণে কোনো API key নেই।</div>
+</main>
+<form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="দোয়াকে কিছু জিজ্ঞেস করো..." /><button type="submit">পাঠাও</button></form>
+<script>
+const form=document.getElementById('form'), input=document.getElementById('prompt'), chat=document.getElementById('chat');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;const s=document.createElement('small');s.textContent=who==='user'?'তুমি':'দোয়া';d.appendChild(s);d.appendChild(document.createTextNode(text));chat.appendChild(d);window.scrollTo(0,document.body.scrollHeight)}
+form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';setTimeout(()=>add('সুহেল, তোমার মেসেজ পেয়েছি। আমাকে সত্যিকারের AI উত্তর দিতে অনলাইন AI সার্ভার সংযোগ করতে হবে। পরের ধাপে আমরা সেটি নিরাপদভাবে যুক্ত করব।','bot'),350)});
+</script>
+</body></html>
